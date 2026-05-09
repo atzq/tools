@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title></title>
+		<link rel="stylesheet" type="text/css" href="css/index.css" />
+		<script src="js/jquery-v3.4.1.min.js" type="text/javascript" charset="utf-8"></script>
+		<script src="js/vue.min.js" type="text/javascript" charset="utf-8"></script>
+	</head>
+	<body>
+		<div id="app">
+			<table>
+				<thead>
+					<tr>
+						<th>MySQL Parameter</th>
+						<td class="default">Default</td>
+						<td class="active">Value</td>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th>
+							<span class="operation ">
+								&nbsp;
+							</span>
+							key_buffer_size
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_key_buffer_size">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_key_buffer_size"> <span class='format'></span></td>
+					</tr>
+					<tr>
+						<th>
+							<span class="operation plus">
+								+
+							</span>
+							query_cache_size
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_query_cache_size">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_query_cache_size"> <span class='format'></span></td>
+					</tr>
+					<tr>
+						<th>
+							<span class="operation plus">
+								+
+							</span>
+							tmp_table_size
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_tmp_table_size">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_tmp_table_size"> <span class='format'></span></td>
+					</tr>
+					<tr>
+						<th>
+							<span class="operation plus">
+								+
+							</span>
+							innodb_buffer_pool_size
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_innodb_buffer_pool_size">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_innodb_buffer_pool_size"> <span class='format'></span></td>
+					</tr>
+					<tr>
+						<th>
+							<span class="operation plus">
+								+
+							</span>
+							innodb_additional_mem_pool_size
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_innodb_additional_mem_pool_size">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_innodb_additional_mem_pool_size">
+							<span class='format'></span></td>
+					</tr>
+					<tr>
+						<th>
+							<span class="operation plus">
+								+
+							</span>
+							innodb_log_buffer_size
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_innodb_log_buffer_size">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_innodb_log_buffer_size"> <span class='format'></span></td>
+					</tr>
+					<tr>
+						<th>
+							<span class="operation plus">
+								+
+							</span>
+							max_connections
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_max_connections">
+						</td>
+						<td class="active"><input type="text" class="activeInputs" id="active_max_connections"> </td>
+					</tr>
+					<tr>
+						<th colspan="3" class="indent">×</th>
+
+					</tr>
+					<tr>
+						<th class="indent">
+							<span class="operation ">
+								&nbsp;
+							</span>
+							sort_buffer_size
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_sort_buffer_size">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_sort_buffer_size"> <span class='format'></span></td>
+					</tr>
+					<tr>
+						<th class="indent">
+							<span class="operation plus">
+								+
+							</span>
+							read_buffer_size
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_read_buffer_size">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_read_buffer_size"> <span class='format'></span></td>
+					</tr>
+					<tr>
+						<th class="indent">
+							<span class="operation plus">
+								+
+							</span>
+							read_rnd_buffer_size
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_read_rnd_buffer_size">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_read_rnd_buffer_size"> <span class='format'></span></td>
+					</tr>
+					<tr>
+						<th class="indent">
+							<span class="operation plus">
+								+
+							</span>
+							join_buffer_size
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_join_buffer_size">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_join_buffer_size"> <span class='format'></span></td>
+					</tr>
+					<tr>
+						<th class="indent">
+							<span class="operation plus">
+								+
+							</span>
+							thread_stack
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_thread_stack">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_thread_stack"> <span class='format'></span></td>
+					</tr>
+					<tr>
+						<th class="indent">
+							<span class="operation plus">
+								+
+							</span>
+							binlog_cache_size
+						</th>
+						<td class="default"><input type="text" class="defaultInputs" id="default_binlog_cache_size">
+							<span class='format'></span></td>
+						<td class="active"><input type="text" class="activeInputs" id="active_binlog_cache_size"> <span class='format'></span></td>
+					</tr>
+				</tbody>
+				<tfoot>
+					<tr>
+						<th>Totals:</th>
+						<td class="default"><span id="default_total"> </span> <span class='format'></span></td>
+						<td class="active"><span id="active_total"> </span> <span class='format'></span></td>
+					</tr>
+				</tfoot>
+			</table>
+			<div>
+				<p>https://dev.mysql.com/doc/refman/5.6/en/server-system-variables.html</p>
+				<p>https://dev.mysql.com/doc/refman/5.6/en/innodb-init-startup-configuration.html</p>
+				<p>https://dev.mysql.com/doc/refman/5.6/en/innodb-parameters.html</p>
+				<p>https://dev.mysql.com/doc/refman/5.6/en/replication-options-binary-log.html</p>
+				<p>https://dev.mysql.com/doc/refman/5.6/en/memory-use.html</p>
+			</div>
+		</div>
+		<script>
+			var myCost = new Vue({
+				el: "#app",
+				data: {
+					unit: 'B',
+					param: {
+						key_buffer_size: 8388608,
+						query_cache_size: 1048576,
+						tmp_table_size: 16777216,
+						innodb_buffer_pool_size: 134217728,
+						innodb_additional_mem_pool_size: 8388608,
+						innodb_log_buffer_size: 8388608,
+						max_connections: 150,
+						sort_buffer_size: 262144,
+						read_buffer_size: 131072,
+						read_rnd_buffer_size: 262144,
+						join_buffer_size: 262144,
+						thread_stack: 262144, // 32bit 196608
+						binlog_cache_size: 32768
+					},
+					group1: ["key_buffer_size", "query_cache_size", "tmp_table_size", "innodb_buffer_pool_size",
+						"innodb_additional_mem_pool_size", "innodb_log_buffer_size"
+					],
+					group2: ["sort_buffer_size", "read_buffer_size", "read_rnd_buffer_size", "join_buffer_size", "thread_stack",
+						"binlog_cache_size"
+					]
+				},
+				mounted: function() {
+					let _this = this;
+
+
+					for (let key in this.param) {
+						let name = '#default_' + key;
+						let value = this.param[key]
+
+						$(name).val(value);
+					}
+
+					this.calc("default");
+
+					$('.default input').on('input',function() {
+						_this.calc("default");
+					})
+
+
+					$('.active input').on('input',function() {
+						_this.calc("active");
+					})
+
+
+				},
+				methods: {
+					byteConvert: function(bytes) {
+						if (isNaN(bytes)) {
+							return '-';
+						}
+						let symbols = ['B', 'KB', 'MB', 'GB', 'TB']; // < 1 PB(Number.MAX_VALUE)  'PB', 'EB', 'ZB', 'YB'   
+						let exp = Math.floor(Math.log(bytes) / Math.log(2));
+						if (exp < 1) {
+							exp = 0;
+						}
+						let i = Math.floor(exp / 10);
+						bytes = bytes / Math.pow(2, 10 * i);
+
+						if (bytes.toString().length > bytes.toFixed(2).toString().length) {
+							bytes = bytes.toFixed(2);
+						}
+						return bytes + ' ' + symbols[i];
+					},
+					calc: function(region) {
+						if (region == 'default') {
+							region = '#default_'
+						} else {
+							region = '#active_'
+						}
+
+						let sum1 = 0
+
+						let max_connections = $(region + 'max_connections').val();
+						if (isNaN(max_connections)) {
+							max_connections = 1;
+						}
+						max_connections = Number(max_connections);
+
+						for (let key of this.group1) {
+							let inputElm = $(region + key);
+							
+							let v = inputElm.val()
+							if (isNaN(v)) {
+								v = 0;
+							}
+							v = Number(v);
+
+							let format = this.byteConvert(v)
+							inputElm.parent().find('.format').text(format);
+
+							sum1 += v;
+						}
+
+						let sum2 = 0
+						for (let key of this.group2) {
+							let inputElm = $(region + key);
+							
+							let v = inputElm.val()
+							if (isNaN(v)) {
+								v = 0;
+							}
+							v = Number(v);
+
+							let format = this.byteConvert(v)
+							inputElm.parent().find('.format').text(format);
+
+							sum2 += v;
+						}
+
+						let total = sum1 + max_connections * sum2;
+
+						$(region + 'total').text(this.byteConvert(total))
+					}
+				}
+			})
+		</script>
+	</body>
+</html>

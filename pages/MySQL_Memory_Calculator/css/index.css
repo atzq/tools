@@ -1,0 +1,80 @@
+table {
+	margin: 0 10px -1px 0;
+}
+
+table th,
+table td {
+	font-size: 0.675em;
+}
+
+table thead th,
+table thead td,
+table tfoot th,
+table tfoot td {
+	font-weight: bold;
+}
+
+table th {
+	text-align: left;
+	width: 80px;
+	font-size: 0.675em;
+	font-weight: normal;
+	border-bottom: 1px solid #fff;
+	vertical-align: middle;
+	background: #dedede;
+	padding: 5px;
+}
+
+table td {
+	border-bottom: 1px solid #fff;
+	background: #efefef;
+}
+
+table th,
+table td {
+	padding: 2px 6px 0 6px;
+	line-height: 3em;
+}
+
+table th {
+	white-space: nowrap;
+}
+
+table td.active {
+	background-color: #efefef;
+}
+
+#memorycalc input {
+	width: 4em;
+	text-align: right;
+	padding: 4px;
+}
+
+#memorycalc .default input {
+	background-color: transparent;
+}
+
+#memorycalc .active input {
+	border: #aaa solid 1px;
+}
+
+#memorycalc .operation {
+	width: 1em;
+	display: inline-block;
+}
+
+#memorycalc .indent {
+	padding-left: 2em;
+}
+
+#memorycalc .multiply {
+	padding-left: 2em;
+}
+
+#memorycalc tfoot th,
+#memorycalc tfoot td {
+	font-weight: normal;
+	font-family: Helvetica;
+	font-size: 18pt;
+	line-height: 2em;
+}
