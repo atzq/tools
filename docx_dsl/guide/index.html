@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh">
+  <head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目介绍 - DOCX DSL</title>
+<script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
+<link href="/docx-dsl/static/css/styles.b207bc9a87.css" rel="stylesheet">
+<link rel="preload" href="/docx-dsl/static/js/async/route-f507d3f43b22.3b6c35850f.js" as="script">
+<script defer src="/docx-dsl/static/js/styles.0eda65daf1.js"></script>
+<script defer src="/docx-dsl/static/js/lib-react.82335d46af.js"></script>
+<script defer src="/docx-dsl/static/js/lib-router.f74a994c53.js"></script>
+<script defer src="/docx-dsl/static/js/r.9868887df3.js"></script>
+<script defer src="/docx-dsl/static/js/index.a2a648da45.js"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="generator" content="Rspress v2.0.22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="项目介绍 - DOCX DSL">
+<meta name="description" content="DOCX DSL 要解决的不是“从零生成一份 Word”，而是一个更难的问题：让大模型可靠地修改既有 Word 文档，同时不破坏它原来的样子。 我们为此定义了一套面向 docx 的领域专用语言。它把复杂的 OOXML 规范压平成一份可读、可 diff、可按行编辑的文本；原始 docx 始终作为唯一权威载体，模型只通过这份文本表达修改意图。 打开在线演示站">
+<meta property="og:description" content="DOCX DSL 要解决的不是“从零生成一份 Word”，而是一个更难的问题：让大模型可靠地修改既有 Word 文档，同时不破坏它原来的样子。 我们为此定义了一套面向 docx 的领域专用语言。它把复杂的 OOXML 规范压平成一份可读、可 diff、可按行编辑的文本；原始 docx 始终作为唯一权威载体，模型只通过这份文本表达修改意图。 打开在线演示站"></head>
+
+  <body>
+    <div id="__rspress_root"><header class="rp-nav"><div class="rp-nav__left"><div class="rp-nav__title"><a href="/docx-dsl/" class="rp-nav__title__link rp-link"><span>DOCX DSL</span></a></div></div><div class="rp-nav__right"><button class="rp-search-button"><div class="rp-search-button__content"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21" class="rp-search-button__icon"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg><span class="rp-search-button__word">搜索</span></div><div class="rp-search-button__hotkey" style="opacity:0"><span></span><span>K</span></div></button><div class="rp-search-button--mobile"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 20 21"><path fill="currentColor" d="M8.333 1.913A6.667 6.667 0 0 1 15 8.58c0 1.54-.525 2.957-1.402 4.085l4.49 4.492a.834.834 0 0 1-1.177 1.178l-4.491-4.49a6.64 6.64 0 0 1-4.087 1.402 6.667 6.667 0 0 1 0-13.334m0 1.667a5 5 0 1 0 0 10 5 5 0 0 0 0-10"></path></svg></div><ul class="rp-nav-menu rp-nav-menu--right"><li class="rp-nav-menu__item rp-nav-menu__item--active"><a href="/docx-dsl/guide/index.html" class="rp-nav-menu__item__container rp-link">指南</a></li><li class="rp-nav-menu__item"><a href="https://mira.itzq.net/docx-dsl-demo/" target="_blank" class="rp-nav-menu__item__container rp-link">演示站</a></li></ul><div class="rp-nav__others"><div class="rp-nav-menu__divider"></div><div class="rp-switch-appearance"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="rp-switch-appearance__icon rp-switch-appearance__icon--sun"><path fill="currentColor" d="m7.001 15.848-1.226 1.226a.58.58 0 0 0 0 .818.58.58 0 0 0 .818 0l1.226-1.226a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0m-.352-8.735a.584.584 0 0 0 .825-.825L6.237 5.051a.584.584 0 0 0-.825.825zM5.011 11.07h-1.75a.584.584 0 0 0 0 1.167h1.75c.324 0 .584-.26.584-.583a.585.585 0 0 0-.584-.584m7.003-5.835c.324 0 .584-.26.584-.584V2.9a.58.58 0 0 0-.584-.584.58.58 0 0 0-.583.583V4.65c0 .323.262.584.583.584m5.616 1.621 1.226-1.225a.58.58 0 0 0 0-.818.58.58 0 0 0-.818 0l-1.226 1.225a.58.58 0 0 0 0 .818.576.576 0 0 0 .818 0m3.138 4.214h-1.75a.58.58 0 0 0-.584.584c0 .324.26.584.583.584h1.751a.584.584 0 1 0 0-1.167m-3.389 5.124a.584.584 0 0 0-.825.825l1.238 1.238a.584.584 0 0 0 .825-.826zm-5.365-9.795a5.256 5.256 0 0 0-5.257 5.258 5.256 5.256 0 0 0 5.257 5.257 5.256 5.256 0 0 0 5.257-5.257 5.256 5.256 0 0 0-5.257-5.258m0 11.675a.58.58 0 0 0-.583.583v1.751a.582.582 0 1 0 1.167 0v-1.75a.584.584 0 0 0-.584-.584"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 19 19" class="rp-switch-appearance__icon rp-switch-appearance__icon--moon"><path fill="currentColor" d="M9.166 0a9.2 9.2 0 0 1 1.857.188.834.834 0 0 1 .042 1.623 4.47 4.47 0 1 0 5.457 5.457l.048-.135a.834.834 0 0 1 1.575.177q.186.902.188 1.856A9.168 9.168 0 1 1 9.166 0"></path></svg></div><div class="rp-social-links"><a href="https://github.com/atzq/DOCX-DSL" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__sm"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg></button><button aria-label="mobile hamburger" class="rp-nav-hamburger rp-nav-hamburger__md"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 21 21"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.667" d="M3.645 5.225h13.333M3.645 10.225h13.333M3.645 15.225h13.333"></path></svg><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"><div class="rp-nav-menu__others-mobile__container"><div class="rp-nav-hamburger__md__hover-group"><div class="rp-nav-screen-appearance"><div class="rp-nav-screen-appearance__left">主题</div><div class="rp-nav-screen-appearance__right"></div></div><div class="rp-nav-screen-divider"></div><div class="rp-social-links"><a href="https://github.com/atzq/DOCX-DSL" target="_blank" rel="noopener noreferrer" class="rp-social-links__item"><div class="rp-social-links__icon"><div class="rp-social-links__icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div></div></a><ul class="rp-hover-group rp-hover-group--hidden rp-hover-group--right"></ul></div></div></div></ul></button></div></header><div class="rp-doc-layout__menu"><div class="rp-sidebar-menu"><button type="button" class="rp-sidebar-menu__left"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M4 6h24v2H4zm0 18h24v2H4zm0-12h24v2H4zm0 6h24v2H4z"></path></svg><span>菜单</span></button><button type="button" class="rp-sidebar-menu__right"><span class="rp-sidebar-menu__right__text">目录</span><svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-sidebar-menu__right__icon" style="transform:rotate(0deg);transition:transform 0.2s ease-out"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></button></div></div><div class="rp-doc-layout__container"><aside class="rp-doc-layout__sidebar rp-scrollbar"><a href="/docx-dsl/guide/index.html" class="rp-sidebar-item rp-sidebar-item--active rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">项目介绍</span></div><div class="rp-sidebar-item__right"></div></a><div class="rp-sidebar-item rp-sidebar-group" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">技术原理</span></div><div class="rp-sidebar-item__right"><div style="cursor:pointer;transition:transform 0.2s ease-out;transform:rotate(90deg)"><svg width="1em" height="1em" viewBox="0 0 32 32"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></div></div></div><div style="display:grid;grid-template-rows:1fr;transition:grid-template-rows 0.2s ease-out"><div style="overflow:hidden"><a href="/docx-dsl/guide/principle/pipeline.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">工作管线</span></div><div class="rp-sidebar-item__right"></div></a><a href="/docx-dsl/guide/principle/dsl.html" class="rp-sidebar-item rp-sidebar-item--group-item rp-link" style="padding-left:calc(12px * 1 + 12px)" data-depth="1"><div class="rp-sidebar-item__left"><span class="rp-doc">DSL 定义详解</span></div><div class="rp-sidebar-item__right"></div></a></div></div><a href="/docx-dsl/guide/api.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">HTTP API</span></div><div class="rp-sidebar-item__right"></div></a><a href="/docx-dsl/guide/prompt.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">提示词</span></div><div class="rp-sidebar-item__right"></div></a><a href="/docx-dsl/guide/java.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Java 实现参考</span></div><div class="rp-sidebar-item__right"></div></a><a href="/docx-dsl/guide/js.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">JS 实现参考</span></div><div class="rp-sidebar-item__right"></div></a><a href="/docx-dsl/guide/python.html" class="rp-sidebar-item rp-link" style="padding-left:12px" data-depth="0"><div class="rp-sidebar-item__left"><span class="rp-doc">Python 实现参考</span></div><div class="rp-sidebar-item__right"></div></a></aside><div class="rp-doc-layout__doc"><main class="rp-doc-layout__doc-container"><div class="rp-doc rspress-doc"><!--$--><h1 class="rp-toc-include" id="项目介绍"><a href="#项目介绍" class="rp-header-anchor rp-link" aria-hidden="true">#</a>项目介绍<!-- --> </h1>
+<p>DOCX DSL 要解决的不是“从零生成一份 Word”，而是一个更难的问题：<strong>让大模型可靠地修改既有 Word 文档，同时不破坏它原来的样子</strong>。</p>
+<p>我们为此定义了一套面向 docx 的领域专用语言。它把复杂的 OOXML 规范压平成一份可读、可 diff、可按行编辑的文本；原始 docx 始终作为唯一权威载体，模型只通过这份文本表达修改意图。</p>
+<p><a href="https://mira.itzq.net/docx-dsl-demo/" target="_blank" rel="noopener noreferrer" class="rp-link">打开在线演示站</a></p>
+<h2 class="rp-toc-include" id="设计取舍"><a href="#设计取舍" class="rp-header-anchor rp-link" aria-hidden="true">#</a>设计取舍</h2>
+<p>这套语言刻意做了四个取舍：</p>
+<ul>
+<li><strong>看得懂</strong>：标签和属性贴近常见文档结构，模型不需要理解 ZIP 包、relationship 或 w: 命名空间。</li>
+<li><strong>改得动</strong>：编辑只有“精确替换一段原文”和“追加一行”两种动作，没有 ops、没有嵌套指令。</li>
+<li><strong>够用</strong>：段落、标题、列表、表格、行内与段落样式、页面设置、图片、不可变域都有对应写法。</li>
+<li><strong>不失真</strong>：DSL 只做投影，原始 docx 不被重写；DSL 覆盖不到的部分原样保留。</li>
+</ul>
+<h2 class="rp-toc-include" id="为什么现有方案不够好"><a href="#为什么现有方案不够好" class="rp-header-anchor rp-link" aria-hidden="true">#</a>为什么现有方案不够好</h2>
+<h3 class="rp-toc-include" id="路线一让模型生成操作-word-的代码"><a href="#路线一让模型生成操作-word-的代码" class="rp-header-anchor rp-link" aria-hidden="true">#</a>路线一：让模型生成操作 Word 的代码</h3>
+<p>典型做法是让模型写一段 <code>python-docx</code> 代码，再执行它生成文档。这条路最大的问题是<strong>把文档编辑变成了代码生成</strong>：模型要同时记住库的 API、参数顺序和版本差异，很容易产出“看起来对、跑起来错”的代码。错误发生在运行期，定位靠调试；想改一句话，往往要重新生成整段逻辑。执行还需要额外沙箱与解释器环境。</p>
+<h3 class="rp-toc-include" id="路线二生成-markdown-再转换成-docx"><a href="#路线二生成-markdown-再转换成-docx" class="rp-header-anchor rp-link" aria-hidden="true">#</a>路线二：生成 Markdown 再转换成 docx</h3>
+<p>Markdown 是模型熟悉的语言，但它的表达能力远小于 Word。合并单元格、精确行距与缩进、页眉页脚、样式集、批注等信息在转换中会被压平或丢弃。这条路线适合写文章，不适合改合同、公文这类对版式有要求的文档——它本质上是<strong>重新生成一份文档</strong>，而不是修改原来那一份。</p>
+<h3 class="rp-toc-include" id="路线三模板占位符渲染"><a href="#路线三模板占位符渲染" class="rp-header-anchor rp-link" aria-hidden="true">#</a>路线三：模板占位符渲染</h3>
+<p>模板渲染适合固定版式的大批量生成，但它只允许“填空”。模型无法自由增删段落、调整表格结构，也无法把多轮对话中的修改沉淀回文档。模板一改，占位符与渲染逻辑要同步改，迭代成本很高。</p>
+<h3 class="rp-toc-include" id="路线四通过-mcp-操作编辑器"><a href="#路线四通过-mcp-操作编辑器" class="rp-header-anchor rp-link" aria-hidden="true">#</a>路线四：通过 MCP 操作编辑器</h3>
+<p>还有一种做法是给模型接上编辑器 MCP，让它像人一样点选、输入、套用样式，直接驱动编辑器生成文档。模型不用写代码，但一次编辑会被拆成一长串 UI 操作：步骤多、状态多，任何一步点错都会让结果偏离预期。它高度依赖具体编辑器与运行环境，修改过程散落在编辑器状态里，很难做 diff、版本与回滚，也不适合无 GUI 的服务端批量执行。</p>
+<p>四条路的共同瓶颈是：模型要么在写代码，要么在写一种会丢失信息的中间格式，要么只能在一个很窄的槽位里填空，要么被绑在编辑器的 UI 状态上。</p>
+<h2 class="rp-toc-include" id="我们选择的路线"><a href="#我们选择的路线" class="rp-header-anchor rp-link" aria-hidden="true">#</a>我们选择的路线</h2>
+<p>不生成代码，不换成另一种格式，不套模板，也不依赖编辑器操作——<strong>把文档本身变成模型可以直接编辑的文本</strong>。</p>
+<div class="rp-codeblock language-text"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="text"><code><span class="line"><span>原始 docx ──open 投影──▶ DSL 文本 ──edit 行编辑──▶ 草稿 ──apply 编译回写──▶ 新 docx</span></span>
+<span class="line"><span> (唯一权威)    (只读映射)    (可读 / 可 diff)     (纯文本)        (样式原样保留)</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<p>模型看到的是一串带 id 的标签行。修改就是精确替换某一行，或追加一行；改完提交，core 负责把它编译回 docx。</p>
+<h2 class="rp-toc-include" id="这套做法解决了什么"><a href="#这套做法解决了什么" class="rp-header-anchor rp-link" aria-hidden="true">#</a>这套做法解决了什么</h2>
+<p><strong>编辑门槛降到文本层面。</strong> DSL 是纯文本，diff、审查、版本管理天然成立。模型不需要执行环境，也不需要理解 OOXML 的内部结构；出错信息精确到行列，模型拿到后可以直接修正自己的输入。</p>
+<p><strong>不依赖执行环境。</strong> 模型只需要读写文本，整个流程不涉及真实磁盘读写，也不需要 bash 工具或执行代码脚本。文档字节由 core 在受控的会话与存储里处理，上层应用不必为模型开放文件系统或命令执行权限，部署到受限环境时更省事。</p>
+<p><strong>DSL 覆盖之外的样式不会被破坏。</strong> 原始 docx 是唯一权威载体，DSL 只是一层投影。DSL 本身可以描述字体、字号、颜色、对齐、行距、缩进、表格等常见样式，模型在这些能力范围内可以改文字，也可以改样式。但 apply 只会改写 DSL 覆盖到的部分，页眉页脚、批注、样式表、主题等 opaque 区原样保留；红头文件里的红头样式、合同里的固定条款格式，也不会因为一次编辑而被重写或破坏。</p>
+<p><strong>修改是增量的、可回退的。</strong> 编辑先落到草稿，只有 apply 才基于版本做 CAS 提交；版本从 1 开始递增，rollback 可以丢弃草稿而保持文档与版本不变。一次改错不会毁掉整篇文档，也不会出现“重新生成后全篇变样”。</p>
+<p><strong>能力覆盖足够日常使用。</strong> 段落、标题、列表、表格及其合并单元格、行内样式、段落格式、页面设置、图片引用与不可变域都有对应表达。关键内容可以标记为 <code>immutable</code>，禁止模型改删。</p>
+<h2 class="rp-toc-include" id="愿景与边界"><a href="#愿景与边界" class="rp-header-anchor rp-link" aria-hidden="true">#</a>愿景与边界</h2>
+<p>本项目的愿景是<strong>尽可能覆盖足够多、足够常用的功能</strong>，而不是把 Word 的全部能力都塞进 DSL。</p>
+<p>Word / OOXML 的能力面非常大，实际文档里仍有大量内容不便于用 DSL 描述，或者难以做无损投影——例如复杂图形、图表、域代码细节、特定插件生成的内容等。对这些部分，DSL 不追求表达，而是让原始 docx 继续作为权威载体原样保留。</p>
+<p>这是一种务实的取舍：DSL 负责高频、可表达的部分，其余交给保真机制兜底。这样既能让模型可靠地改文档，又不会因为追求“全量支持”而牺牲可用性与稳定性。</p>
+<h2 class="rp-toc-include" id="dsl-覆盖面"><a href="#dsl-覆盖面" class="rp-header-anchor rp-link" aria-hidden="true">#</a>DSL 覆盖面</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>类别</th><th>能力</th></tr></thead><tbody><tr><td>块级内容</td><td>段落 <code>p</code>、标题 <code>h1</code>–<code>h6</code>、列表项 <code>li</code></td></tr><tr><td>表格</td><td><code>table</code> / <code>thead</code> / <code>tbody</code> / <code>tr</code> / <code>th</code> / <code>td</code>，含表头、合并单元格、边框、底纹、对齐</td></tr><tr><td>行内格式</td><td>加粗、斜体、下划线、删除线、字体、字号、颜色</td></tr><tr><td>段落格式</td><td>对齐、行距、段前段后、首行缩进、编号列表</td></tr><tr><td>页面设置</td><td>纸张、宽高、页边距、页眉页脚距离、装订线</td></tr><tr><td>图片</td><td><code>src=&quot;asset:key&quot;</code> 引用与尺寸；图片字节存文档私有 FS，DSL 不承载 base64</td></tr><tr><td>不可变域</td><td><code>immutable</code> 保护域、修订、合并标记等，禁止改动</td></tr><tr><td>保真区</td><td>页眉页脚、批注、样式表、主题等 opaque 区不进 DSL，原样保留</td></tr></tbody></table></div>
+<p>DSL 不是 HTML 协议，而是 docx 的确定性语义子集：先词法、后语法，白名单外的标签与属性一律报错。详见 <a href="/docx-dsl/guide/principle/pipeline.html" class="rp-link">工作管线</a> 与 <a href="/docx-dsl/guide/principle/dsl.html" class="rp-link">DSL 定义详解</a>。</p>
+<h2 class="rp-toc-include" id="三种等价实现"><a href="#三种等价实现" class="rp-header-anchor rp-link" aria-hidden="true">#</a>三种等价实现</h2>
+<p>同一份规范有三种等价实现，分别服务不同宿主：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>实现</th><th>目录</th><th>宿主形态</th></tr></thead><tbody><tr><td>Java</td><td><code>docx-dsl-core</code></td><td>Spring Boot 服务端，HTTP 工具 API，正式发布路径</td></tr><tr><td>TypeScript</td><td><code>runtimes/ts</code></td><td>独立 npm 工程，可作为前端侧 core 引用</td></tr><tr><td>Python</td><td><code>runtimes/python</code></td><td>仅运行时，可由 FastAPI 暴露工具</td></tr></tbody></table></div>
+<p>具体入口见 <a href="/docx-dsl/guide/java.html" class="rp-link">Java 实现参考</a>、<a href="/docx-dsl/guide/js.html" class="rp-link">JS 实现参考</a>、<a href="/docx-dsl/guide/python.html" class="rp-link">Python 实现参考</a>。</p>
+<h2 class="rp-toc-include" id="快速开始"><a href="#快速开始" class="rp-header-anchor rp-link" aria-hidden="true">#</a>快速开始</h2>
+<p>Java 服务端版：</p>
+<div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">mvn</span><span style="color:var(--shiki-token-string)"> -DskipTests</span><span style="color:var(--shiki-token-string)"> package</span></span>
+<span class="line"><span style="color:var(--shiki-token-function)">java</span><span style="color:var(--shiki-token-string)"> -jar</span><span style="color:var(--shiki-token-string)"> docx-dsl-server/target/docx-dsl.jar</span></span>
+<span class="line"><span style="color:var(--shiki-token-comment)"># http://127.0.0.1:8001</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
+<h2 class="rp-toc-include" id="内容索引"><a href="#内容索引" class="rp-header-anchor rp-link" aria-hidden="true">#</a>内容索引</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>主题</th><th>页面</th></tr></thead><tbody><tr><td>投影、编辑与提交全流程</td><td><a href="/docx-dsl/guide/principle/pipeline.html" class="rp-link">工作管线</a></td></tr><tr><td>标签、属性与投影规则</td><td><a href="/docx-dsl/guide/principle/dsl.html" class="rp-link">DSL 定义详解</a></td></tr><tr><td>接口清单与错误码</td><td><a href="/docx-dsl/guide/api.html" class="rp-link">HTTP API</a></td></tr></tbody></table></div><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/docx-dsl/guide/principle/pipeline.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>工作管线</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#设计取舍" class="rp-toc-item rp-link" title="设计取舍" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">设计取舍</span></a><a href="#为什么现有方案不够好" class="rp-toc-item rp-link" title="为什么现有方案不够好" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">为什么现有方案不够好</span></a><a href="#路线一让模型生成操作-word-的代码" class="rp-toc-item rp-link" title="路线一：让模型生成操作 Word 的代码" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">路线一：让模型生成操作 Word 的代码</span></a><a href="#路线二生成-markdown-再转换成-docx" class="rp-toc-item rp-link" title="路线二：生成 Markdown 再转换成 docx" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">路线二：生成 Markdown 再转换成 docx</span></a><a href="#路线三模板占位符渲染" class="rp-toc-item rp-link" title="路线三：模板占位符渲染" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">路线三：模板占位符渲染</span></a><a href="#路线四通过-mcp-操作编辑器" class="rp-toc-item rp-link" title="路线四：通过 MCP 操作编辑器" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">路线四：通过 MCP 操作编辑器</span></a><a href="#我们选择的路线" class="rp-toc-item rp-link" title="我们选择的路线" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">我们选择的路线</span></a><a href="#这套做法解决了什么" class="rp-toc-item rp-link" title="这套做法解决了什么" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">这套做法解决了什么</span></a><a href="#愿景与边界" class="rp-toc-item rp-link" title="愿景与边界" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">愿景与边界</span></a><a href="#dsl-覆盖面" class="rp-toc-item rp-link" title="DSL 覆盖面" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">DSL 覆盖面</span></a><a href="#三种等价实现" class="rp-toc-item rp-link" title="三种等价实现" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">三种等价实现</span></a><a href="#快速开始" class="rp-toc-item rp-link" title="快速开始" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">快速开始</span></a><a href="#内容索引" class="rp-toc-item rp-link" title="内容索引" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">内容索引</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+    <div id="__rspress_modal_container"></div>
+  </body>
+</html>
