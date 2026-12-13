@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mfd-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mira-fluent · CDN 组件演示</title>
+  <!-- 组件库主题兜底样式（CDN） -->
+  <link rel="stylesheet" href="https://mira.itzq.net/mira-fluent-design/dist/v0.1.0/theme.css" />
+  <style>
+    :root { --demo-max: 1040px; }
+    body { margin: 0; font-family: var(--mfd-font, "Segoe UI", "Microsoft YaHei", sans-serif);
+           background: var(--mfd-bg); color: var(--mfd-text); font-size: 14px; }
+    a { color: var(--mfd-accent); }
+    .wrap { max-width: var(--demo-max); margin: 0 auto; padding: 0 28px 64px; }
+
+    header.top {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--mfd-surface); border-bottom: 1px solid var(--mfd-border);
+    }
+    .top-inner { max-width: var(--demo-max); margin: 0 auto; padding: 14px 28px;
+      display: flex; align-items: center; gap: 12px; }
+    .logo { width: 32px; height: 32px; border-radius: 7px; background: var(--mfd-accent);
+      color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+    .top h1 { margin: 0; font-size: 17px; font-weight: 600; }
+    .top .sub { color: var(--mfd-text-tertiary); font-size: 12px; margin-left: 4px; }
+    .top .grow { flex: 1; }
+    .back { font-size: 12px; text-decoration: none; border: 1px solid var(--mfd-border);
+      padding: 6px 12px; border-radius: 5px; }
+
+    .hero { padding: 44px 0 28px; }
+    .hero h2 { margin: 0 0 10px; font-size: 34px; font-weight: 600; letter-spacing: -.5px; }
+    .hero p { margin: 0; color: var(--mfd-text-secondary); font-size: 15px; line-height: 1.7; }
+    .badge-line { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+
+    .cdn-bar { margin: 8px 0 36px; padding: 16px 18px; border-radius: 10px;
+      background: var(--mfd-surface); border: 1px solid var(--mfd-border); }
+    .cdn-bar .lbl { font-size: 12px; color: var(--mfd-text-tertiary); margin-bottom: 8px; }
+    .cdn-bar pre { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--mfd-text);
+      white-space: pre-wrap; word-break: break-all; }
+    .cdn-bar .ok { color: #107c10; font-size: 12px; margin-top: 10px; display: none; }
+    .cdn-bar .ok.show { display: block; }
+
+    section.card { display: block; margin: 0 0 20px; padding: 20px 22px 24px; border-radius: 10px;
+      background: var(--mfd-surface); border: 1px solid var(--mfd-border); }
+    section.card > h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+    section.card > .desc { margin: 0 0 18px; color: var(--mfd-text-tertiary); font-size: 12px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .row + .row { margin-top: 16px; }
+    .col { display: flex; flex-direction: column; gap: 10px; min-width: 180px; }
+    .divider { height: 1px; background: var(--mfd-border-subtle, var(--mfd-border)); margin: 18px 0; }
+    .status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px;
+      color: var(--mfd-text-secondary); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mfd-accent); }
+
+    /* 主题控制条 */
+    .theme-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+    .swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid transparent;
+      cursor: pointer; padding: 0; }
+    .swatch[aria-pressed="true"] { border-color: var(--mfd-text); transform: scale(1.12); }
+
+    footer { text-align: center; color: var(--mfd-text-tertiary); font-size: 12px; padding: 12px 0 4px; }
+    .loading-note { color: var(--mfd-text-tertiary); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <span class="logo">M</span>
+      <h1>mira-fluent <span class="sub">CDN 组件演示</span></h1>
+      <span class="grow"></span>
+      <a class="back" href="index.html">← 返回文档</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <h2>原生 HTML，零构建</h2>
+      <p>本页是一个纯静态 HTML 文件，没有 Vue、没有打包工具，仅通过 ESM CDN 引入组件库即可使用全部 <code>&lt;mfd-*&gt;</code> 组件。切换下方主题色与明暗模式，所有组件会即时跟随。</p>
+      <div class="badge-line">
+        <mfd-tag type="accent">Web Components</mfd-tag>
+        <mfd-tag>ESM CDN</mfd-tag>
+        <mfd-tag type="success">零构建</mfd-tag>
+      </div>
+    </div>
+
+    <div class="cdn-bar">
+      <div class="lbl">本页实际使用的 CDN 引入地址</div>
+      <pre>&lt;link rel="stylesheet" href="https://mira.itzq.net/mira-fluent-design/dist/v0.1.0/theme.css"&gt;
+&lt;script type="module"&gt;
+  import { Mira, PRESET_COLORS } from 'https://mira.itzq.net/mira-fluent-design/dist/v0.1.0/mira-fluent.js'
+&lt;/script&gt;</pre>
+      <div class="ok" id="cdnOk">✓ 组件库已从 CDN 加载完成</div>
+      <div class="loading-note" id="cdnLoading">正在从 CDN 加载组件库…</div>
+    </div>
+
+    <section class="card">
+      <h3>主题控制</h3>
+      <p class="desc">明暗模式与主题色均来自组件库运行时 API，无需刷新页面。</p>
+      <div class="theme-bar">
+        <mfd-button id="btnTheme" icon="moon" size="small">切换到暗色</mfd-button>
+        <mfd-button id="btnReset" size="small" variant="transparent">恢复默认</mfd-button>
+        <div class="divider" style="width:1px;height:26px;margin:0 4px"></div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>按钮 Buttons</h3>
+      <p class="desc">主要 / 默认 / 透明 / 链接形态，支持图标、尺寸、加载与禁用。</p>
+      <div class="row">
+        <mfd-button variant="primary">主要按钮</mfd-button>
+        <mfd-button>默认按钮</mfd-button>
+        <mfd-button variant="outline">描边按钮</mfd-button>
+        <mfd-button variant="transparent">透明按钮</mfd-button>
+        <mfd-button variant="link">链接按钮</mfd-button>
+        <mfd-button variant="primary" icon="add">带图标</mfd-button>
+      </div>
+      <div class="row">
+        <mfd-button size="small">小尺寸</mfd-button>
+        <mfd-button size="large" variant="primary">大尺寸</mfd-button>
+        <mfd-button variant="primary" loading>加载中</mfd-button>
+        <mfd-button disabled>禁用</mfd-button>
+        <mfd-icon-button icon="settings" title="设置"></mfd-icon-button>
+        <mfd-icon-button icon="heart" variant="primary" title="收藏"></mfd-icon-button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>表单控件 Inputs</h3>
+      <p class="desc">输入框、下拉、数字框、开关、复选框、单选与滑块。</p>
+      <div class="row">
+        <mfd-input placeholder="请输入内容" prefix-icon="search" style="width:220px"></mfd-input>
+        <mfd-select id="demoSelect" style="width:160px" placeholder="请选择"></mfd-select>
+        <mfd-spin-box value="10" style="width:110px"></mfd-spin-box>
+      </div>
+      <div class="row">
+        <mfd-switch checked>开关</mfd-switch>
+        <mfd-checkbox checked>复选框</mfd-checkbox>
+        <mfd-radio name="demo-radio" checked>单选 A</mfd-radio>
+        <mfd-radio name="demo-radio">单选 B</mfd-radio>
+        <mfd-slider value="60" style="width:180px"></mfd-slider>
+      </div>
+      <div class="row">
+        <mfd-textarea placeholder="多行文本…" style="width:320px"></mfd-textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>数据展示 Data Display</h3>
+      <p class="desc">标签、信息标记、头像、进度条与进度环。</p>
+      <div class="row">
+        <mfd-tag type="accent">强调</mfd-tag>
+        <mfd-tag type="success">成功</mfd-tag>
+        <mfd-tag type="warning">警告</mfd-tag>
+        <mfd-tag type="error">错误</mfd-tag>
+        <mfd-info-badge value="5"></mfd-info-badge>
+        <mfd-avatar text="M" size="36"></mfd-avatar>
+        <mfd-avatar text="Admin" size="36" shape="square"></mfd-avatar>
+      </div>
+      <div class="row">
+        <mfd-progress-bar value="68" style="width:260px"></mfd-progress-bar>
+        <mfd-progress-ring value="72"></mfd-progress-ring>
+        <span class="status-pill"><span class="dot"></span>任务运行中</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>导航与反馈 Navigation &amp; Feedback</h3>
+      <p class="desc">面包屑、分段控件、信息条与分段标签。</p>
+      <div class="row">
+        <mfd-breadcrumb id="demoCrumb"></mfd-breadcrumb>
+      </div>
+      <div class="row">
+        <mfd-segmented id="seg" value="周视图"></mfd-segmented>
+      </div>
+      <div class="row">
+        <mfd-info-bar title="这是一条信息条" type="info">组件库已通过 CDN 成功加载。</mfd-info-bar>
+      </div>
+    </section>
+
+    <footer>mira-fluent · Fluent 风格 Web Components · 纯静态 CDN 演示页</footer>
+  </div>
+
+  <script type="module">
+    const ok = document.getElementById('cdnOk')
+    const loading = document.getElementById('cdnLoading')
+    try {
+      const { Mira, PRESET_COLORS } = await import('https://mira.itzq.net/mira-fluent-design/dist/v0.1.0/mira-fluent.js')
+      loading.style.display = 'none'
+      ok.classList.add('show')
+      window.__cdnLoaded = true
+
+      // 数组型属性：静态页无法用 Vue 的 :prop 绑定，需通过 JS 赋值（组件已自动注册）
+      document.getElementById('demoSelect').options = [
+        { label: '选项一', value: '1' }, { label: '选项二', value: '2' }, { label: '选项三', value: '3' },
+      ]
+      document.getElementById('demoCrumb').items = ['首页', '组件', '按钮']
+      const seg = document.getElementById('seg')
+      seg.setItems(['日视图', '周视图', '月视图'])
+      seg.addEventListener('change', (e) => { console.log('segmented:', e.detail) })
+
+      // 明暗切换
+      const btnTheme = document.getElementById('btnTheme')
+      const syncThemeBtn = () => {
+        const dark = Mira.theme.theme === 'dark'
+        btnTheme.setAttribute('icon', dark ? 'sun' : 'moon')
+        btnTheme.textContent = dark ? '切换到浅色' : '切换到暗色'
+      }
+      syncThemeBtn()
+      btnTheme.addEventListener('click', () => { Mira.theme.toggle(); syncThemeBtn() })
+      document.getElementById('btnReset').addEventListener('click', () => {
+        Mira.theme.resetAccent()
+        Mira.theme.setTheme('light')
+        syncThemeBtn()
+        document.querySelectorAll('.swatch').forEach((s) => s.setAttribute('aria-pressed', 'false'))
+      })
+
+      // 预设主题色板
+      const box = document.getElementById('swatches')
+      PRESET_COLORS.forEach((c) => {
+        const b = document.createElement('button')
+        b.className = 'swatch'
+        b.style.background = c
+        b.title = c
+        b.setAttribute('aria-label', `主题色 ${c}`)
+        b.setAttribute('aria-pressed', String(c.toUpperCase() === Mira.theme.accent.toUpperCase()))
+        b.addEventListener('click', () => {
+          Mira.theme.setAccent(c)
+          box.querySelectorAll('.swatch').forEach((s) => s.setAttribute('aria-pressed', 'false'))
+          b.setAttribute('aria-pressed', 'true')
+        })
+        box.appendChild(b)
+      })
+    } catch (err) {
+      loading.textContent = 'CDN 加载失败：' + err.message
+      window.__cdnError = String(err)
+      console.error(err)
+    }
+  </script>
+</body>
+</html>
